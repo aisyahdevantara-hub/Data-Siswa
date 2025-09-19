@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Kelas - Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="ri-graduation-cap-fill"></i>
+                <span>Akademik</span>
+            </div>
+            <i class="ri-menu-line" id="menu-toggle"></i>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <i class="ri-home-5-line"></i>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li class="menu-item-dropdown open"> <a href="#">
+                        <i class="ri-database-2-line"></i>
+                        <span>Data</span>
+                        <i class="ri-arrow-down-s-line dropdown-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="data_siswa.html">Siswa</a></li>
+                        <li><a href="data_kelas.html" class="active">Kelas</a></li> <li><a href="data_jurusan.html">Jurusan</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="pengaturan.html">
+                        <i class="ri-settings-3-line"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-profile">
+             <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Profile">
+             <div class="profile-details">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Administrator</span>
+             </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="main-header">
+            <h1>Manajemen Data Kelas</h1>
+            <div class="search-wrapper">
+                <i class="ri-search-line"></i>
+                <input type="search" placeholder="Cari kelas berdasarkan nama atau wali...">
+            </div>
+        </header>
+
+        <section class="content-body">
+            <div class="data-card">
+                <div class="card-header">
+                    <h2>Daftar Kelas Tersedia</h2>
+                    <button class="btn-primary">
+                        <i class="ri-add-line"></i> Tambah Kelas Baru
+                    </button>
+                </div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode Kelas</th>
+                                <th>Nama Kelas</th>
+                                <th>Wali Kelas</th>
+                                <th>Jumlah Siswa</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>X-RPL</td>
+                                <td>X Rekayasa Perangkat Lunak</td>
+                                <td>Dra. Retno Wulandari</td>
+                                <td>36</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>XI-TKJ</td>
+                                <td>XI Teknik Komputer & Jaringan</td>
+                                <td>Budi Santoso, S.Kom</td>
+                                <td>34</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>XII-DKV</td>
+                                <td>XII Desain Komunikasi Visual</td>
+                                <td>Siti Nurhaliza, S.Ds</td>
+                                <td>35</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td>XII-RPL</td>
+                                <td>XII Rekayasa Perangkat Lunak</td>
+                                <td>Dr. Ir. Hermawan</td>
+                                <td>32</td>
+                                <td>
+                                    <button class="action-btn edit"><i class="ri-pencil-line"></i></button>
+                                    <button class="action-btn delete"><i class="ri-delete-bin-line"></i></button>
+                                </td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <p>Copyright &copy; 2025 - Kelompok Sofa X PPLG 3</p>
+        </footer>
+    </main>
+</div>
+
+<script>
+    document.querySelectorAll('.menu-item-dropdown > a').forEach(item => {
+        item.addEventListener('click', event => {
+            event.preventDefault();
+            const parent = item.parentElement;
+            if (!parent.classList.contains('open')) {
+                document.querySelectorAll('.menu-item-dropdown.open').forEach(openItem => {
+                    if(openItem !== parent) {
+                        openItem.classList.remove('open');
+                    }
+                });
+            }
+            parent.classList.toggle('open');
+        });
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('mobile-open');
+    });
+</script>
+</body>
+</html>

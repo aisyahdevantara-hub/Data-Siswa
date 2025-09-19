@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Dashboard Akademik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="ri-graduation-cap-fill"></i>
+                <span>Akademik</span>
+            </div>
+            <i class="ri-menu-line" id="menu-toggle"></i>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <i class="ri-home-5-line"></i>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li class="menu-item-dropdown"> 
+                    <a href="#">
+                        <i class="ri-database-2-line"></i>
+                        <span>Data</span>
+                        <i class="ri-arrow-down-s-line dropdown-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="data_siswa.html">Siswa</a></li>
+                        <li><a href="data_kelas.html">Kelas</a></li>
+                        <li><a href="data_jurusan.html">Jurusan</a></li> 
+                    </ul>
+                </li>
+                <li>
+                    <a href="pengaturan.html" class="active">
+                        <i class="ri-settings-3-line"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-profile">
+             <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Profile">
+             <div class="profile-details">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Administrator</span>
+             </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="main-header">
+            <h1>Pengaturan Akun & Tampilan</h1>
+            </header>
+
+        <section class="content-body">
+            <div class="data-card settings-card">
+                <h2>Profil Pengguna</h2>
+                <form class="settings-form">
+                    <div class="form-group">
+                        <label for="nama-lengkap">Nama Lengkap</label>
+                        <input type="text" id="nama-lengkap" value="Admin User">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" value="admin@sekolah.id">
+                    </div>
+                     <div class="form-group">
+                        <label for="password">Ganti Password</label>
+                        <input type="password" id="password" placeholder="Masukkan password baru">
+                    </div>
+                    <button type="submit" class="btn-primary">Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <div class="data-card settings-card">
+                <h2>Prefer

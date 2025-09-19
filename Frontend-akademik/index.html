@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Akademik v2</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="ri-graduation-cap-fill"></i>
+                <span>Akademik</span>
+            </div>
+            <i class="ri-menu-line" id="menu-toggle"></i>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <a href="#" class="active">
+                        <i class="ri-home-5-line"></i>
+                        <span>Beranda</span>
+                    </a>
+                </li>
+                <li class="menu-item-dropdown">
+                    <a href="#">
+                        <i class="ri-database-2-line"></i>
+                        <span>Data</span>
+                        <i class="ri-arrow-down-s-line dropdown-icon"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="data_siswa.html">Siswa</a></li>
+                        <li><a href="data_kelas.html">Kelas</a></li>
+                        <li><a href="data_jurusan.html">Jurusan</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="pengaturan.html">
+                        <i class="ri-settings-3-line"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-profile">
+             <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Profile">
+             <div class="profile-details">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Administrator</span>
+             </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="main-header">
+            <h1>Dashboard Utama</h1>
+            <div class="search-wrapper">
+                <i class="ri-search-line"></i>
+                <input type="search" placeholder="Cari data siswa, kelas...">
+            </div>
+        </header>
+
+        <section class="content-body">
+            <section class="content-body">
+    <div class="info-card">
+        <h2>Selamat Datang Kembali, Admin!</h2>
+        <p>Gunakan menu navigasi untuk mengelola data akademik secara efisien.</p>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="icon-wrapper">
+                <i class="ri-group-line"></i>
+            </div>
+            <div class="info">
+                <h2 id="total-siswa">1200</h2>
+                <h3>Total Siswa</h3>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="icon-wrapper">
+                <i class="ri-community-line"></i>
+            </div>
+            <div class="info">
+                <h2 id="total-kelas">45</h2>
+                <h3>Total Kelas</h3>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="icon-wrapper">
+                <i class="ri-book-3-line"></i>
+            </div>
+            <div class="info">
+                <h2 id="total-jurusan">5</h2>
+                <h3>Total Jurusan</h3>
+            </div>
+        </div>
+    </div>
+
+    </section>
+
+        <footer class="main-footer">
+            <p>Copyright &copy; 2025 - Kelompok Sofa X PPLG 3</p>
+        </footer>
+    </main>
+</div>
+
+<script>
+    // Toggle untuk dropdown menu
+    document.querySelectorAll('.menu-item-dropdown > a').forEach(item => {
+        item.addEventListener('click', event => {
+            event.preventDefault();
+            item.parentElement.classList.toggle('open');
+        });
+    });
+
+    // Toggle untuk sidebar di mode mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('mobile-open');
+    });
+</script>
+</body>
+</html>
